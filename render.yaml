@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: cv-conversion-server
+    env: docker
+    region: oregon
+    buildCommand: docker build -t app .
+    startCommand: docker run -p 3001:3001 app
+    envVars:
+      - key: CONVERSION_API_KEY
+        generateValue: true
+      - key: PORT
+        value: "3001"
+    autoDeploy: false
